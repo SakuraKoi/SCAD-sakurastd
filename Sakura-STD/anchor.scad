@@ -30,6 +30,9 @@ module reset_transform() {
 }
 
 $show_anchor = true;
+
+$assert_anchor_matrix = true;
+
 _anchors = [];
 
 module make_anchor(name) {
@@ -37,10 +40,12 @@ module make_anchor(name) {
     current = struct_val(_anchors, name);
     isEquals = approx(current, $_matrix);
     if (current == undef || !isEquals) {
-        echo(str("Append or replace this matrix in the front of your design:\n\n_anchors = struct_set([], \n    \"", name ,"\", ", $_matrix, "\n);\n\n"));
+        echo(str("Append or replace this matrix in the front of your design:\n\n_anchors = struct_set([], [\n    \"", name ,"\", ", $_matrix, ",\n]);\n\n"));
     }
-    assert(current != undef, "anchor not exists!");
-    assert(isEquals, "anchor matrix not match!");
+    if ($assert_anchor_matrix) {
+        assert(current != undef, "anchor not exists!");
+        assert(isEquals, "anchor matrix not match!");
+    }
     if ($show_anchor) {
         %only_preview() {
             color("purple") sphere(0.25, $fn=30);
