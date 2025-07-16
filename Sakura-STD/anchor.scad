@@ -1,4 +1,5 @@
 $_matrix = IDENT;
+$_anchor_matrix = IDENT;
 
 module translate(v) {
     $_matrix = $_matrix * translate(v);
@@ -27,6 +28,13 @@ module save_transform() {
 
 module reset_transform() {
     _multmatrix(matrix_inverse($_matrix)) save_transform() children();
+}
+
+
+module anchor_translate(v) {
+    $_matrix = $_matrix * translate(v);
+    $_anchor_matrix = $_anchor_matrix * translate(v);
+    _translate(v) children();
 }
 
 $show_anchor = true;
@@ -61,6 +69,6 @@ module at_anchor(name) {
     offset = struct_val(_anchors, name);
     assert(offset != undef, "anchor not exists!");
     reset_transform()
-        _multmatrix(offset)
+        _multmatrix($_anchor_matrix * offset)
             children();
 }

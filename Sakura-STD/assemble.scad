@@ -35,7 +35,7 @@ module assemble(workspace, show_workspace=true, spacing=5) {
         for (i = [0 : $children - 1]) {
             x = (i % cols) * spacing[0] - total_size[0] / 2 + spacing[0] / 2;
             y = -(floor(i / cols) * spacing[1] - total_size[1] / 2 + spacing[1] / 2);
-            translate([x, y, 0])
+            anchor_translate([x, y, 0])
                 children(i);
         }
     }
