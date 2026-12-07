@@ -1,12 +1,16 @@
-$force_preview = 0;
+ASSEMBLE_UNSET = 0;
+ASSEMBLE_FORCE_PREVIEW = 1;
+ASSEMBLE_FORCE_RENDER = 2;
+
+$force_assemble = ASSEMBLE_UNSET;
 
 module only_preview() {
-    if ($force_preview != false && ($preview || $force_preview == true))
+	if ($force_assemble == ASSEMBLE_FORCE_PREVIEW || ($preview && $force_assemble != ASSEMBLE_FORCE_RENDER))
         children();
 }
 
 module only_render() {
-    if ($force_preview != true && (!$preview || $force_preview == false))
+	if ($force_assemble == ASSEMBLE_FORCE_RENDER || (!$preview && $force_assemble != ASSEMBLE_FORCE_PREVIEW))
         children();
 }
 

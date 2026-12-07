@@ -64,6 +64,19 @@ module make_anchor(name) {
     children();
 }
 
+module preview_anchor(name) {
+    assert(name != undef, "name must be provided!");
+    offset = struct_val(_anchors, name);
+    assert(offset != undef, "anchor not exists!");
+    reset_transform()
+        _multmatrix($_anchor_matrix * offset)
+			%only_preview() {
+				color("purple") sphere(0.25, $fn=30);
+				zmove(0.5)
+				color("purple") text3d(str("@", name), h=0.1, size=0.75, anchor=CENTER, orient=FRONT);
+			}
+}
+
 module at_anchor(name) {
     assert(name != undef, "name must be provided!");
     offset = struct_val(_anchors, name);
